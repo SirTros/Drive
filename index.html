@@ -1004,6 +1004,31 @@ footer{
     transition-duration:.01ms!important;
   }
 }
+
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 30px;
+}
+
+.hero-visual img,
+.development-image img,
+.lightbox-image {
+    border-radius: 30px;
+}
+
+.gallery-card {
+    overflow: hidden;
+    border-radius: 30px;
+    isolation: isolate;
+}
+
+.gallery-card::before {
+    inset: 0;
+    border-radius: inherit;
+    transform: scale(1.12);
+}
 </style>
 </head>
 
