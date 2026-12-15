@@ -348,6 +348,47 @@ section{padding:105px 0}
   gap:20px;
 }
 
+/* CELÝ KONTEJNER OBRÁZKU */
+
+.image-container{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-radius:28px;
+  clip-path:inset(0 round 28px);
+  background:#121722;
+}
+
+.image-container::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background-image:var(--image-bg);
+  background-size:cover;
+  background-position:center;
+  filter:blur(25px) brightness(.48);
+  transform:scale(1.15);
+  opacity:.9;
+  border-radius:inherit;
+  transition:filter .5s,transform .6s;
+}
+
+.image-container:hover::before{
+  filter:blur(20px) brightness(.6);
+  transform:scale(1.23);
+}
+
+.image-container img{
+  display:block;
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border-radius:inherit;
+}
+
 .gallery-card{
   position:relative;
   isolation:isolate;
@@ -362,20 +403,21 @@ section{padding:105px 0}
   align-items:center;
   justify-content:center;
   transition:transform .35s,border-color .35s,box-shadow .35s;
+  clip-path:inset(0 round 30px);
 }
 
 .gallery-card::before{
   content:"";
   position:absolute;
-  inset:-25px;
-  z-index:-1;
+  inset:0;
+  z-index:0;
   background-image:var(--gallery-bg);
   background-size:cover;
   background-position:center;
   filter:blur(25px) brightness(.48);
   transform:scale(1.15);
   opacity:.9;
-  border-radius:38px;
+  border-radius:inherit;
   transition:filter .5s,transform .6s;
 }
 
@@ -489,21 +531,24 @@ section{padding:105px 0}
   position:relative;
   isolation:isolate;
   border-radius:30px;
+  clip-path:inset(0 round 30px);
 }
 
 .lightbox-backdrop{
   position:absolute;
-  inset:-35px;
-  z-index:-1;
+  inset:0;
+  z-index:0;
   background-size:cover;
   background-position:center;
   filter:blur(35px) brightness(.38);
-  transform:scale(1.12);
-  border-radius:40px;
+  transform:scale(1.15);
+  border-radius:inherit;
 }
 
 .lightbox-image{
   display:block;
+  position:relative;
+  z-index:1;
   width:100%;
   height:100%;
   object-fit:contain;
@@ -690,6 +735,47 @@ section{padding:105px 0}
   max-width:550px;
 }
 
+/* OBRÁZEK U STAŽENÍ */
+
+.download-image{
+  width:min(680px,100%);
+  height:300px;
+  margin:35px auto 0;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-radius:28px;
+  clip-path:inset(0 round 28px);
+  background:#111722;
+  border:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.download-image::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background-image:url("04.png");
+  background-size:cover;
+  background-position:center;
+  filter:blur(27px) brightness(.48);
+  transform:scale(1.15);
+  border-radius:inherit;
+}
+
+.download-image img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:10px;
+  position:relative;
+  z-index:1;
+  border-radius:inherit;
+}
+
 .steps{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -841,6 +927,7 @@ footer{
   .gallery-card{
     min-height:300px;
     border-radius:27px;
+    clip-path:inset(0 round 27px);
   }
 
   .gallery-card img{
@@ -865,6 +952,12 @@ footer{
   .gallery-controls{display:none}
   .steps{grid-template-columns:1fr}
 
+  .download-image{
+    height:230px;
+    border-radius:24px;
+    clip-path:inset(0 round 24px);
+  }
+
   .forum{
     align-items:flex-start;
     flex-direction:column;
@@ -881,6 +974,7 @@ footer{
   .lightbox-image-wrap{
     height:75vh;
     border-radius:25px;
+    clip-path:inset(0 round 25px);
   }
 
   .lightbox-image{border-radius:22px}
@@ -1092,6 +1186,10 @@ footer{
          href="https://github.com/SirTros/Drive/releases/download/Game/SirTros-Drive1.0.0.zip">
         <i data-lucide="download"></i> Stáhnout SirTros-Drive
       </a>
+
+      <div class="download-image">
+        <img src="04.png" alt="Domy ve hře SirTros-Drive">
+      </div>
     </div>
 
     <div class="steps">
@@ -1279,7 +1377,6 @@ function showImage(index,direction="next"){
   lightboxImage.src=item.src;
   lightboxImage.alt=item.title;
 
-  /* ROZMAZANÁ KOPIE STEJNÉHO OBRÁZKU */
   lightboxBackdrop.style.backgroundImage=
     'url("'+item.src+'")';
 
