@@ -8,189 +8,500 @@
 <title>SirTros-Drive</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@latest"></script>
 
 <style>
 :root{
   --bg:#090b10;
-  --panel:#11151e;
+  --panel:#111722;
   --text:#f4f6fb;
   --muted:#9ba5b5;
-  --accent:#6c8cff;
+  --accent:#718dff;
   --border:rgba(255,255,255,.09);
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
+
 html{scroll-behavior:smooth;scroll-padding-top:90px}
+
 body{
-  background:var(--bg);color:var(--text);
-  font-family:Inter,sans-serif;overflow-x:hidden;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  overflow-x:hidden;
 }
+
 body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-2;
   background:
     radial-gradient(ellipse at 15% 15%,rgba(75,105,255,.15),transparent 35%),
     radial-gradient(ellipse at 85% 50%,rgba(34,190,180,.09),transparent 35%);
 }
+
 a{color:inherit;text-decoration:none}
 button{font:inherit}
 .container{width:min(1160px,calc(100% - 40px));margin:auto}
 
+/* NAVIGACE */
+
 nav{
-  position:fixed;top:0;left:0;right:0;z-index:50;
-  height:76px;display:flex;align-items:center;
-  background:rgba(9,11,16,.76);backdrop-filter:blur(20px);
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:50;
+  height:76px;
+  display:flex;
+  align-items:center;
+  background:rgba(9,11,16,.78);
+  backdrop-filter:blur(20px);
   border-bottom:1px solid var(--border);
 }
-.nav-inner{display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-family:"Space Grotesk";font-size:19px}
-.brand img{width:39px;height:39px;object-fit:contain;border-radius:12px}
-.nav-links{display:flex;align-items:center;gap:30px;color:var(--muted);font-size:14px}
+
+.nav-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:800;
+  font-family:"Space Grotesk";
+  font-size:19px;
+}
+
+.brand img{
+  width:39px;
+  height:39px;
+  object-fit:contain;
+  border-radius:12px;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:30px;
+  color:var(--muted);
+  font-size:14px;
+}
+
 .nav-links a{transition:.25s}
 .nav-links a:hover{color:white}
+
 .nav-cta,.primary-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  padding:13px 20px;border-radius:14px;color:white;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:13px 20px;
+  border-radius:16px;
+  color:white;
   background:linear-gradient(110deg,#587aff,#8069ed);
-  font-weight:700;border:1px solid rgba(255,255,255,.13);
+  font-weight:700;
+  border:1px solid rgba(255,255,255,.13);
   box-shadow:0 8px 30px rgba(90,110,255,.2);
   transition:transform .25s,box-shadow .25s;
 }
-.nav-cta:hover,.primary-btn:hover{transform:translateY(-3px);box-shadow:0 13px 35px rgba(90,110,255,.35)}
-.menu-btn{display:none;background:none;border:0;color:white;cursor:pointer}
 
-.hero{min-height:760px;padding:155px 0 90px;display:flex;align-items:center;position:relative}
-.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:55px;align-items:center}
+.nav-cta:hover,.primary-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 13px 35px rgba(90,110,255,.35);
+}
+
+.menu-btn{
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+  min-height:760px;
+  padding:155px 0 90px;
+  display:flex;
+  align-items:center;
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr 1.05fr;
+  gap:55px;
+  align-items:center;
+}
+
 .eyebrow{
-  display:inline-flex;align-items:center;gap:9px;padding:8px 13px;
-  border:1px solid var(--border);background:rgba(255,255,255,.04);
-  color:#b8c5ff;border-radius:50px;font-size:12px;font-weight:700;
-  letter-spacing:1px;text-transform:uppercase;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 13px;
+  border:1px solid var(--border);
+  background:#ffffff08;
+  color:#b8c5ff;
+  border-radius:50px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
 }
-.dot{width:7px;height:7px;background:#48e0b5;border-radius:50%;box-shadow:0 0 12px #48e0b5}
+
+.dot{
+  width:7px;
+  height:7px;
+  background:#48e0b5;
+  border-radius:50%;
+  box-shadow:0 0 12px #48e0b5;
+}
+
 h1{
-  font-family:"Space Grotesk";font-size:clamp(48px,6vw,78px);
-  line-height:1.02;letter-spacing:-4px;margin:25px 0 22px;
+  font-family:"Space Grotesk";
+  font-size:clamp(48px,6vw,78px);
+  line-height:1.02;
+  letter-spacing:-4px;
+  margin:25px 0 22px;
 }
+
 .gradient-text{
   background:linear-gradient(100deg,#88a4ff,#a18bff,#55e2d0);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
 }
-.hero p{font-size:17px;color:var(--muted);line-height:1.8;max-width:510px}
-.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+
+.hero p{
+  font-size:17px;
+  color:var(--muted);
+  line-height:1.8;
+  max-width:510px;
+}
+
+.hero-actions{
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+  margin-top:32px;
+}
+
 .secondary-btn{
-  display:inline-flex;align-items:center;gap:9px;padding:13px 20px;
-  border:1px solid var(--border);border-radius:14px;background:#ffffff08;
-  font-weight:700;transition:.25s;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:13px 20px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:#ffffff08;
+  font-weight:700;
+  transition:.25s;
 }
-.secondary-btn:hover{background:#ffffff12;transform:translateY(-3px)}
-.hero-visual{position:relative;animation:heroFloat 6s ease-in-out infinite}
+
+.secondary-btn:hover{
+  background:#ffffff12;
+  transform:translateY(-3px);
+}
+
+.hero-visual{
+  position:relative;
+  animation:heroFloat 6s ease-in-out infinite;
+}
+
 .hero-visual img{
-  width:100%;height:390px;object-fit:contain;
+  width:100%;
+  height:390px;
+  object-fit:contain;
   filter:drop-shadow(0 25px 55px #0009);
   animation:heroImage 1.1s cubic-bezier(.2,.8,.2,1) both;
 }
-.visual-glow{position:absolute;width:70%;height:60%;left:15%;top:20%;background:#647cff33;filter:blur(75px);z-index:-1}
-@keyframes heroFloat{50%{transform:translateY(-13px)}}
-@keyframes heroImage{from{opacity:0;transform:translateY(35px) scale(.94)}to{opacity:1;transform:none}}
+
+.visual-glow{
+  position:absolute;
+  width:70%;
+  height:60%;
+  left:15%;
+  top:20%;
+  background:#647cff33;
+  filter:blur(75px);
+  z-index:-1;
+}
+
+@keyframes heroFloat{
+  50%{transform:translateY(-13px)}
+}
+
+@keyframes heroImage{
+  from{opacity:0;transform:translateY(35px) scale(.94)}
+  to{opacity:1;transform:none}
+}
+
+/* SEKCE */
 
 section{padding:105px 0}
-.section-head{margin-bottom:42px}
-.section-label{color:#8da5ff;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-.section-head h2{font:700 clamp(32px,4vw,47px) "Space Grotesk";margin:13px 0}
-.section-head p{color:var(--muted);line-height:1.7;max-width:600px}
 
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.section-head{margin-bottom:42px}
+
+.section-label{
+  color:#8da5ff;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.section-head h2{
+  font:700 clamp(32px,4vw,47px) "Space Grotesk";
+  margin:13px 0;
+}
+
+.section-head p{
+  color:var(--muted);
+  line-height:1.7;
+  max-width:600px;
+}
+
+/* FUNKCE */
+
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+
 .feature{
-  padding:27px;border:1px solid var(--border);border-radius:22px;
+  padding:27px;
+  border:1px solid var(--border);
+  border-radius:26px;
   background:linear-gradient(145deg,#171d29,#10141c);
-  transition:transform .35s,border-color .35s,background .35s;
+  transition:transform .35s,border-color .35s;
 }
-.feature:hover{transform:translateY(-8px);border-color:#718dff66;background:#1a2131}
+
+.feature:hover{
+  transform:translateY(-8px);
+  border-color:#718dff66;
+}
+
 .feature-icon{
-  width:47px;height:47px;display:grid;place-items:center;
-  border-radius:15px;background:#718dff20;color:#9eb2ff;margin-bottom:20px;
+  width:47px;
+  height:47px;
+  display:grid;
+  place-items:center;
+  border-radius:17px;
+  background:#718dff20;
+  color:#9eb2ff;
+  margin-bottom:20px;
 }
-.feature h3{font:700 19px "Space Grotesk";margin-bottom:10px}
-.feature p{font-size:14px;color:var(--muted);line-height:1.7}
+
+.feature h3{
+  font:700 19px "Space Grotesk";
+  margin-bottom:10px;
+}
+
+.feature p{
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.7;
+}
 
 /* GALERIE */
-.gallery-section{background:linear-gradient(180deg,transparent,#11172266,transparent)}
-.gallery-top{display:flex;justify-content:space-between;align-items:end;gap:20px}
-.gallery-controls{display:flex;gap:9px}
-.gallery-arrow{
-  width:46px;height:46px;border-radius:15px;
-  border:1px solid var(--border);background:#ffffff08;color:white;
-  display:grid;place-items:center;cursor:pointer;
-  transition:transform .25s,background .25s,border-color .25s;
+
+.gallery-section{
+  background:linear-gradient(180deg,transparent,#11172266,transparent);
 }
-.gallery-arrow:hover{transform:translateY(-3px);background:#718dff22;border-color:#8199ff}
+
+.gallery-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+}
+
+.gallery-controls{display:flex;gap:9px}
+
+.gallery-arrow{
+  width:46px;
+  height:46px;
+  border-radius:17px;
+  border:1px solid var(--border);
+  background:#ffffff08;
+  color:white;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.gallery-arrow:hover{
+  transform:translateY(-3px);
+  background:#718dff22;
+  border-color:#8199ff;
+}
 
 .gallery-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
   gap:20px;
 }
+
 .gallery-card{
-  position:relative;overflow:hidden;border-radius:22px;
-  border:1px solid var(--border);background:#121722;
-  cursor:pointer;isolation:isolate;
+  position:relative;
+  isolation:isolate;
+  min-width:0;
+  min-height:340px;
+  overflow:hidden;
+  border-radius:30px;
+  border:1px solid var(--border);
+  background:#121722;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   transition:transform .35s,border-color .35s,box-shadow .35s;
 }
+
+.gallery-card::before{
+  content:"";
+  position:absolute;
+  inset:-25px;
+  z-index:-1;
+  background-image:var(--gallery-bg);
+  background-size:cover;
+  background-position:center;
+  filter:blur(25px) brightness(.48);
+  transform:scale(1.15);
+  opacity:.9;
+  border-radius:38px;
+  transition:filter .5s,transform .6s;
+}
+
 .gallery-card:hover{
   transform:translateY(-7px);
   border-color:#8199ff88;
-  box-shadow:0 20px 45px #0005;
+  box-shadow:0 20px 45px #0007;
 }
+
+.gallery-card:hover::before{
+  filter:blur(20px) brightness(.6);
+  transform:scale(1.23);
+}
+
 .gallery-card img{
   display:block;
   width:100%;
-  height:clamp(230px,28vw,380px);
+  height:340px;
   object-fit:contain;
   padding:8px;
-  background:#0d1119;
-  transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .5s;
+  position:relative;
+  z-index:1;
+  border-radius:25px;
+  filter:drop-shadow(0 8px 20px #0009);
+  transition:transform .6s cubic-bezier(.2,.8,.2,1);
 }
-.gallery-card:hover img{transform:scale(1.055);filter:brightness(1.12)}
+
+.gallery-card:hover img{transform:scale(1.055)}
+
 .gallery-card::after{
-  content:"";position:absolute;inset:45% 0 0;
-  background:linear-gradient(transparent,rgba(0,0,0,.82));
-  z-index:1;pointer-events:none;
+  content:"";
+  position:absolute;
+  inset:55% 0 0;
+  z-index:2;
+  background:linear-gradient(transparent,rgba(0,0,0,.8));
+  pointer-events:none;
+  border-radius:0 0 30px 30px;
 }
+
 .gallery-card span{
-  position:absolute;z-index:2;bottom:18px;left:18px;right:12px;
-  font-weight:700;font-size:15px;text-shadow:0 2px 10px #000;
+  position:absolute;
+  z-index:3;
+  bottom:18px;
+  left:18px;
+  right:12px;
+  font-weight:700;
+  font-size:15px;
+  text-shadow:0 2px 10px #000;
 }
-.gallery-card .zoom-icon{
-  position:absolute;z-index:3;right:14px;top:14px;
-  width:38px;height:38px;border-radius:12px;
-  display:grid;place-items:center;background:#090b10bb;
-  opacity:0;transform:scale(.8);transition:.25s;
+
+.zoom-icon{
+  position:absolute;
+  z-index:4;
+  right:14px;
+  top:14px;
+  width:40px;
+  height:40px;
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  background:#090b10bb;
+  opacity:0;
+  transform:scale(.8);
+  transition:.25s;
 }
-.gallery-card:hover .zoom-icon{opacity:1;transform:scale(1)}
+
+.gallery-card:hover .zoom-icon{
+  opacity:1;
+  transform:scale(1);
+}
 
 /* LIGHTBOX */
+
 .lightbox{
-  position:fixed;inset:0;z-index:100;
-  background:rgba(4,6,11,.96);backdrop-filter:blur(22px);
-  display:flex;align-items:center;justify-content:center;
-  padding:25px;opacity:0;visibility:hidden;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:rgba(4,6,11,.96);
+  backdrop-filter:blur(22px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  opacity:0;
+  visibility:hidden;
   transition:opacity .35s,visibility .35s;
 }
-.lightbox.open{opacity:1;visibility:visible}
+
+.lightbox.open{
+  opacity:1;
+  visibility:visible;
+}
+
 .lightbox-content{
   width:min(1500px,96vw);
   height:94vh;
   position:relative;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
 }
+
 .lightbox-image-wrap{
   width:100%;
   height:calc(100% - 80px);
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  position:relative;
+  isolation:isolate;
+  border-radius:30px;
 }
+
+.lightbox-backdrop{
+  position:absolute;
+  inset:-35px;
+  z-index:-1;
+  background-size:cover;
+  background-position:center;
+  filter:blur(35px) brightness(.38);
+  transform:scale(1.12);
+  border-radius:40px;
+}
+
 .lightbox-image{
   display:block;
   width:100%;
@@ -198,105 +509,322 @@ section{padding:105px 0}
   object-fit:contain;
   max-width:100%;
   max-height:100%;
-  border-radius:14px;
+  border-radius:26px;
   filter:drop-shadow(0 25px 65px #000b);
-  will-change:transform,opacity,filter;
+  will-change:transform,opacity;
 }
-.lightbox-image.enter-next{animation:galleryNext .48s cubic-bezier(.2,.75,.25,1) both}
-.lightbox-image.enter-prev{animation:galleryPrev .48s cubic-bezier(.2,.75,.25,1) both}
+
+.lightbox-image.enter-next{
+  animation:galleryNext .48s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.lightbox-image.enter-prev{
+  animation:galleryPrev .48s cubic-bezier(.2,.75,.25,1) both;
+}
+
 @keyframes galleryNext{
-  0%{opacity:0;transform:translateX(100px) scale(.94);filter:blur(10px)}
+  0%{
+    opacity:0;
+    transform:translateX(100px) scale(.94);
+    filter:blur(10px);
+  }
   65%{opacity:1;filter:blur(0)}
   100%{opacity:1;transform:translateX(0) scale(1)}
 }
+
 @keyframes galleryPrev{
-  0%{opacity:0;transform:translateX(-100px) scale(.94);filter:blur(10px)}
+  0%{
+    opacity:0;
+    transform:translateX(-100px) scale(.94);
+    filter:blur(10px);
+  }
   65%{opacity:1;filter:blur(0)}
   100%{opacity:1;transform:translateX(0) scale(1)}
 }
+
 .lightbox-close{
-  position:absolute;top:0;right:0;transform:translateY(-10%);
-  width:46px;height:46px;border-radius:15px;
-  background:#ffffff12;border:1px solid var(--border);
-  color:white;display:grid;place-items:center;cursor:pointer;
-  transition:.25s;z-index:5;
+  position:absolute;
+  top:0;
+  right:0;
+  width:46px;
+  height:46px;
+  border-radius:17px;
+  background:#ffffff12;
+  border:1px solid var(--border);
+  color:white;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:.25s;
+  z-index:5;
 }
-.lightbox-close:hover{background:#ff626222;transform:rotate(90deg)}
+
+.lightbox-close:hover{
+  background:#ff626222;
+  transform:rotate(90deg);
+}
+
 .lightbox-nav{
-  position:absolute;top:50%;transform:translateY(-50%);
-  width:54px;height:54px;border-radius:18px;
-  display:grid;place-items:center;color:white;cursor:pointer;
-  background:#101722dd;border:1px solid #ffffff24;
-  transition:.25s;z-index:4;
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:54px;
+  height:54px;
+  border-radius:20px;
+  display:grid;
+  place-items:center;
+  color:white;
+  cursor:pointer;
+  background:#101722dd;
+  border:1px solid #ffffff24;
+  transition:.25s;
+  z-index:4;
 }
-.lightbox-nav:hover{background:#647fff;transform:translateY(-50%) scale(1.1)}
+
+.lightbox-nav:hover{
+  background:#647fff;
+  transform:translateY(-50%) scale(1.1);
+}
+
 .lightbox-prev{left:15px}
 .lightbox-next{right:15px}
-.lightbox-info{display:flex;align-items:center;gap:18px;margin-top:13px;color:var(--muted);font-size:14px}
-.lightbox-info strong{color:white;font-size:16px}
-.lightbox-counter{padding:7px 12px;background:#ffffff0d;border-radius:30px;font-variant-numeric:tabular-nums}
-.gallery-progress{height:3px;width:min(300px,50vw);background:#ffffff20;border-radius:5px;overflow:hidden;margin-top:12px}
-.gallery-progress span{display:block;height:100%;background:linear-gradient(90deg,#6687ff,#4be0d0);transition:width .35s}
+
+.lightbox-info{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-top:13px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.lightbox-info strong{
+  color:white;
+  font-size:16px;
+}
+
+.lightbox-counter{
+  padding:7px 12px;
+  background:#ffffff0d;
+  border-radius:30px;
+  font-variant-numeric:tabular-nums;
+}
+
+.gallery-progress{
+  height:3px;
+  width:min(300px,50vw);
+  background:#ffffff20;
+  border-radius:5px;
+  overflow:hidden;
+  margin-top:12px;
+}
+
+.gallery-progress span{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#6687ff,#4be0d0);
+  transition:width .35s;
+}
+
+/* VÝVOJ */
 
 .development{
-  display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center;
-  padding:30px;border:1px solid var(--border);border-radius:25px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:45px;
+  align-items:center;
+  padding:30px;
+  border:1px solid var(--border);
+  border-radius:30px;
   background:linear-gradient(140deg,#171e2b,#10141c);
 }
-.development img{width:100%;max-height:380px;object-fit:contain;border-radius:16px}
-.development h2{font:700 34px "Space Grotesk";margin:15px 0}
-.development p{color:var(--muted);line-height:1.8}
-.engine-tag{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:30px;background:#718dff20;color:#a8baff;font-size:13px;font-weight:700}
+
+.development img{
+  width:100%;
+  max-height:380px;
+  object-fit:contain;
+  border-radius:25px;
+}
+
+.development h2{
+  font:700 34px "Space Grotesk";
+  margin:15px 0;
+}
+
+.development p{
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.engine-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 13px;
+  border-radius:30px;
+  background:#718dff20;
+  color:#a8baff;
+  font-size:13px;
+  font-weight:700;
+}
+
+/* STAŽENÍ */
 
 .download-box{
-  text-align:center;padding:65px 30px;border:1px solid var(--border);
-  border-radius:28px;background:radial-gradient(ellipse at top,#344a8b55,transparent 65%),#121824;
+  text-align:center;
+  padding:65px 30px;
+  border:1px solid var(--border);
+  border-radius:32px;
+  background:radial-gradient(ellipse at top,#344a8b55,transparent 65%),#121824;
 }
-.download-box h2{font:700 clamp(30px,4vw,43px) "Space Grotesk";margin:15px 0}
-.download-box p{color:var(--muted);margin:0 auto 25px;line-height:1.7;max-width:550px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px;text-align:left}
-.step{padding:22px;border:1px solid var(--border);background:#ffffff06;border-radius:18px}
-.step-number{color:#8ca5ff;font:700 13px "Space Grotesk"}
+
+.download-box h2{
+  font:700 clamp(30px,4vw,43px) "Space Grotesk";
+  margin:15px 0;
+}
+
+.download-box p{
+  color:var(--muted);
+  margin:0 auto 25px;
+  line-height:1.7;
+  max-width:550px;
+}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:30px;
+}
+
+.step{
+  padding:22px;
+  border:1px solid var(--border);
+  background:#ffffff06;
+  border-radius:23px;
+}
+
+.step-number{
+  color:#8ca5ff;
+  font:700 13px "Space Grotesk";
+}
+
 .step h3{margin:10px 0;font-size:16px}
-.step p{font-size:13px;margin:0;color:var(--muted);line-height:1.6}
+
+.step p{
+  font-size:13px;
+  margin:0;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+/* FÓRUM */
 
 .forum{
-  padding:40px;border:1px solid #718dff55;border-radius:25px;
+  padding:40px;
+  border:1px solid #718dff55;
+  border-radius:30px;
   background:radial-gradient(ellipse at right,#526fe533,transparent 60%),#121824;
-  display:flex;align-items:center;justify-content:space-between;gap:25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
 }
-.forum h2{font:700 29px "Space Grotesk";margin-bottom:10px}
-.forum p{color:var(--muted);line-height:1.7}
 
-footer{padding:35px 0;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
-.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
-.back-top{
-  position:fixed;right:25px;bottom:25px;z-index:30;
-  width:48px;height:48px;border-radius:16px;
-  display:grid;place-items:center;background:#657fff;color:white;
-  border:0;cursor:pointer;opacity:0;pointer-events:none;
-  transform:translateY(15px);transition:.3s;
+.forum h2{
+  font:700 29px "Space Grotesk";
+  margin-bottom:10px;
 }
-.back-top.visible{opacity:1;pointer-events:auto;transform:none}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
-.reveal.show{opacity:1;transform:none}
+
+.forum p{
+  color:var(--muted);
+  line-height:1.7;
+}
+
+/* FOOTER */
+
+footer{
+  padding:35px 0;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:13px;
+}
+
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  align-items:center;
+}
+
+/* NAHORU */
+
+.back-top{
+  position:fixed;
+  right:25px;
+  bottom:25px;
+  z-index:30;
+  width:50px;
+  height:50px;
+  border-radius:19px;
+  display:grid;
+  place-items:center;
+  background:#657fff;
+  color:white;
+  border:0;
+  cursor:pointer;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(15px);
+  transition:.3s;
+}
+
+.back-top.visible{
+  opacity:1;
+  pointer-events:auto;
+  transform:none;
+}
+
+/* ANIMACE */
+
+.reveal{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .7s,transform .7s;
+}
+
+.reveal.show{
+  opacity:1;
+  transform:none;
+}
+
+/* RESPONSIVE */
 
 @media(max-width:850px){
   .hero-grid{grid-template-columns:1fr;gap:20px}
   .hero{padding-top:130px}
   .hero-visual img{height:300px}
   .features{grid-template-columns:1fr 1fr}
-  .lightbox-prev{left:8px}
-  .lightbox-next{right:8px}
   .development{grid-template-columns:1fr}
 }
+
 @media(max-width:600px){
   .container{width:min(100% - 30px,1160px)}
+
   .nav-links{
-    display:none;position:absolute;top:76px;left:0;right:0;
-    padding:22px;background:#0d1119;border-bottom:1px solid var(--border);
-    flex-direction:column;align-items:stretch;gap:20px;
+    display:none;
+    position:absolute;
+    top:76px;
+    left:0;
+    right:0;
+    padding:22px;
+    background:#0d1119;
+    border-bottom:1px solid var(--border);
+    flex-direction:column;
+    align-items:stretch;
+    gap:20px;
   }
+
   .nav-links.open{display:flex}
   .nav-cta{justify-content:center}
   .menu-btn{display:block}
@@ -304,59 +832,140 @@ footer{padding:35px 0;border-top:1px solid var(--border);color:var(--muted);font
   .hero{min-height:auto;padding-bottom:60px}
   section{padding:75px 0}
   .features{grid-template-columns:1fr}
-  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .gallery-card img{height:clamp(160px,42vw,230px)}
-  .gallery-card span{font-size:12px;left:12px;bottom:13px}
-  .gallery-card .zoom-icon{opacity:1;transform:none;width:30px;height:30px}
+
+  .gallery-grid{
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+
+  .gallery-card{
+    min-height:300px;
+    border-radius:27px;
+  }
+
+  .gallery-card img{
+    height:300px;
+    border-radius:23px;
+  }
+
+  .gallery-card span{
+    font-size:13px;
+    left:13px;
+    bottom:13px;
+  }
+
+  .gallery-card .zoom-icon{
+    opacity:1;
+    transform:none;
+    width:34px;
+    height:34px;
+  }
+
   .gallery-top{align-items:start}
   .gallery-controls{display:none}
   .steps{grid-template-columns:1fr}
-  .forum{align-items:flex-start;flex-direction:column;padding:27px}
-  .footer-inner{flex-direction:column;align-items:flex-start}
+
+  .forum{
+    align-items:flex-start;
+    flex-direction:column;
+    padding:27px;
+  }
+
+  .footer-inner{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
   .lightbox{padding:10px}
   .lightbox-content{width:100%;height:88vh}
-  .lightbox-image-wrap{height:75vh}
-  .lightbox-nav{width:42px;height:42px;border-radius:14px}
+  .lightbox-image-wrap{
+    height:75vh;
+    border-radius:25px;
+  }
+
+  .lightbox-image{border-radius:22px}
+  .lightbox-nav{
+    width:42px;
+    height:42px;
+    border-radius:16px;
+  }
+
   .lightbox-prev{left:4px}
   .lightbox-next{right:4px}
-  .lightbox-close{top:0;right:0;width:40px;height:40px}
+  .lightbox-close{
+    top:0;
+    right:0;
+    width:42px;
+    height:42px;
+    border-radius:16px;
+  }
+
   .lightbox-info{margin-top:12px}
 }
+
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <nav>
   <div class="container nav-inner">
     <a class="brand" href="#">
       <img src="https://sirtros.github.io/SirTros-city/assets/images/logo.png" alt="Logo">
       SirTros-Drive
     </a>
+
     <div class="nav-links" id="navLinks">
       <a href="#hra">O hře</a>
       <a href="#galerie">Galerie</a>
       <a href="#vyvoj">Z vývoje</a>
       <a href="#stahnout">Stažení</a>
-      <a href="https://sirtros.github.io/Forum" class="nav-cta">SirTros-Forum <i data-lucide="arrow-up-right"></i></a>
+      <a href="https://sirtros.github.io/Forum" class="nav-cta">
+        SirTros-Forum <i data-lucide="arrow-up-right"></i>
+      </a>
     </div>
-    <button class="menu-btn" id="menuBtn" aria-label="Otevřít menu"><i data-lucide="menu"></i></button>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Otevřít menu">
+      <i data-lucide="menu"></i>
+    </button>
   </div>
 </nav>
 
 <header class="hero">
   <div class="container hero-grid">
     <div class="reveal show">
-      <div class="eyebrow"><span class="dot"></span> Vlastní automobilová hra</div>
-      <h1>Vyraz na cestu.<br><span class="gradient-text">SirTros-Drive.</span></h1>
-      <p>Prozkoumávej prostředí, projížděj městem a sleduj provoz řízený umělou inteligencí. Tohle je SirTros-Drive!</p>
+      <div class="eyebrow">
+        <span class="dot"></span>
+        Vlastní automobilová hra
+      </div>
+
+      <h1>
+        Vyraz na cestu.<br>
+        <span class="gradient-text">SirTros-Drive.</span>
+      </h1>
+
+      <p>
+        Prozkoumávej prostředí, projížděj městem a sleduj provoz
+        řízený umělou inteligencí. Tohle je SirTros-Drive!
+      </p>
+
       <div class="hero-actions">
-        <a href="#stahnout" class="primary-btn"><i data-lucide="download"></i> Stáhnout hru</a>
-        <a href="#galerie" class="secondary-btn"><i data-lucide="images"></i> Prohlédnout galerii</a>
+        <a href="#stahnout" class="primary-btn">
+          <i data-lucide="download"></i> Stáhnout hru
+        </a>
+        <a href="#galerie" class="secondary-btn">
+          <i data-lucide="images"></i> Prohlédnout galerii
+        </a>
       </div>
     </div>
+
     <div class="hero-visual">
       <div class="visual-glow"></div>
       <img src="01.png" alt="SirTros-Drive – ukázka hry">
@@ -365,6 +974,7 @@ footer{padding:35px 0;border-top:1px solid var(--border);color:var(--muted);font
 </header>
 
 <main>
+
 <section id="hra">
   <div class="container">
     <div class="section-head reveal">
@@ -372,17 +982,20 @@ footer{padding:35px 0;border-top:1px solid var(--border);color:var(--muted);font
       <h2>Svět, který můžeš prozkoumávat.</h2>
       <p>SirTros-Drive postupně rozšiřuje své možnosti. Tady je několik věcí, které ve hře najdeš.</p>
     </div>
+
     <div class="features">
       <article class="feature reveal">
         <div class="feature-icon"><i data-lucide="car-front"></i></div>
         <h3>AI provoz</h3>
         <p>Na silnicích se pohybují auta řízená umělou inteligencí. Město tak nepůsobí prázdně.</p>
       </article>
+
       <article class="feature reveal">
         <div class="feature-icon"><i data-lucide="zap"></i></div>
         <h3>Fyzika nárazů</h3>
         <p>Některé objekty můžeš při jízdě zasáhnout. Například lavičky, koše nebo popelnice se mohou pohybovat.</p>
       </article>
+
       <article class="feature reveal">
         <div class="feature-icon"><i data-lucide="map"></i></div>
         <h3>Herní prostředí</h3>
@@ -394,35 +1007,50 @@ footer{padding:35px 0;border-top:1px solid var(--border);color:var(--muted);font
 
 <section id="galerie" class="gallery-section">
   <div class="container">
+
     <div class="gallery-top section-head reveal">
       <div>
         <div class="section-label">Pohled do hry</div>
         <h2>Galerie SirTros-Drive.</h2>
         <p>Prohlédni si obrázky ze hry. Kliknutím otevřeš velký náhled.</p>
       </div>
+
       <div class="gallery-controls">
-        <button class="gallery-arrow" id="galleryPrev" aria-label="Předchozí obrázek"><i data-lucide="arrow-left"></i></button>
-        <button class="gallery-arrow" id="galleryNext" aria-label="Další obrázek"><i data-lucide="arrow-right"></i></button>
+        <button class="gallery-arrow" id="galleryPrev" aria-label="Předchozí obrázek">
+          <i data-lucide="arrow-left"></i>
+        </button>
+        <button class="gallery-arrow" id="galleryNext" aria-label="Další obrázek">
+          <i data-lucide="arrow-right"></i>
+        </button>
       </div>
     </div>
 
     <div class="gallery-grid">
+
       <div class="gallery-card reveal" data-index="0">
         <img src="01.png" alt="Mapa – Verze 1.0.0">
-        <span>Mapa – Verze 1.0.0</span><div class="zoom-icon"><i data-lucide="maximize-2"></i></div>
+        <span>Mapa – Verze 1.0.0</span>
+        <div class="zoom-icon"><i data-lucide="maximize-2"></i></div>
       </div>
+
       <div class="gallery-card reveal" data-index="1">
         <img src="02.png" alt="AI provoz">
-        <span>AI provoz</span><div class="zoom-icon"><i data-lucide="maximize-2"></i></div>
+        <span>AI provoz</span>
+        <div class="zoom-icon"><i data-lucide="maximize-2"></i></div>
       </div>
+
       <div class="gallery-card reveal" data-index="2">
         <img src="03.png" alt="Fyzika nárazů">
-        <span>Fyzika nárazů</span><div class="zoom-icon"><i data-lucide="maximize-2"></i></div>
+        <span>Fyzika nárazů</span>
+        <div class="zoom-icon"><i data-lucide="maximize-2"></i></div>
       </div>
+
       <div class="gallery-card reveal" data-index="3">
         <img src="04.png" alt="Domy">
-        <span>Domy</span><div class="zoom-icon"><i data-lucide="maximize-2"></i></div>
+        <span>Domy</span>
+        <div class="zoom-icon"><i data-lucide="maximize-2"></i></div>
       </div>
+
     </div>
   </div>
 </section>
@@ -431,12 +1059,19 @@ footer{padding:35px 0;border-top:1px solid var(--border);color:var(--muted);font
   <div class="container">
     <div class="development reveal">
       <img src="V1.png" alt="SirTros-Drive – z vývoje">
+
       <div>
         <div class="section-label">Jak hra vzniká</div>
         <h2>Vytvořeno v Unity.</h2>
-        <p>SirTros-Drive vzniká v herním enginu Unity. Hra se postupně vyvíjí a přibývají do ní nové prvky, úpravy prostředí a další funkce.</p>
+        <p>
+          SirTros-Drive vzniká v herním enginu Unity.
+          Hra se postupně vyvíjí a přibývají do ní nové prvky,
+          úpravy prostředí a další funkce.
+        </p>
         <br>
-        <span class="engine-tag"><i data-lucide="gamepad-2"></i> Unity Engine</span>
+        <span class="engine-tag">
+          <i data-lucide="gamepad-2"></i> Unity Engine
+        </span>
       </div>
     </div>
   </div>
@@ -444,30 +1079,41 @@ footer{padding:35px 0;border-top:1px solid var(--border);color:var(--muted);font
 
 <section id="stahnout">
   <div class="container">
+
     <div class="download-box reveal">
       <div class="section-label">Připrav se vyrazit</div>
       <h2>Vyzkoušej SirTros-Drive.</h2>
-      <p>Stáhni si hru a vydej se na cestu. Stačí stáhnout ZIP soubor a postupovat podle návodu.</p>
-      <a class="primary-btn" id="downloadButton" href="https://github.com/SirTros/Drive/releases/download/Game/SirTros-Drive1.0.0.zip">
+      <p>
+        Stáhni si hru a vydej se na cestu.
+        Stačí stáhnout ZIP soubor a postupovat podle návodu.
+      </p>
+
+      <a class="primary-btn"
+         href="https://github.com/SirTros/Drive/releases/download/Game/SirTros-Drive1.0.0.zip">
         <i data-lucide="download"></i> Stáhnout SirTros-Drive
       </a>
     </div>
+
     <div class="steps">
+
       <div class="step reveal">
         <div class="step-number">KROK 01</div>
         <h3>Stáhni ZIP</h3>
         <p>Stáhni soubor SirTros-Drive do svého počítače.</p>
       </div>
+
       <div class="step reveal">
         <div class="step-number">KROK 02</div>
         <h3>Otevři ZIP</h3>
         <p>V otevřeném ZIP souboru najdi SirTros-Drive.exe a dvakrát na něj klikni.</p>
       </div>
+
       <div class="step reveal">
         <div class="step-number">KROK 03</div>
         <h3>Extrahuj hru</h3>
         <p>V okně, které se otevře, klikni na tlačítko Extrahovat.</p>
       </div>
+
     </div>
   </div>
 </section>
@@ -480,58 +1126,92 @@ footer{padding:35px 0;border-top:1px solid var(--border);color:var(--muted);font
         <h2>Nezůstávej jen u hry.</h2>
         <p>Přidej se na SirTros-Forum a buď součástí komunity!</p>
       </div>
-      <a href="https://sirtros.github.io/Forum" class="primary-btn">Navštívit fórum <i data-lucide="arrow-up-right"></i></a>
+
+      <a href="https://sirtros.github.io/Forum" class="primary-btn">
+        Navštívit fórum <i data-lucide="arrow-up-right"></i>
+      </a>
     </div>
   </div>
 </section>
+
 </main>
 
 <footer>
   <div class="container footer-inner">
-    <div class="brand"><img src="https://sirtros.github.io/SirTros-city/assets/images/logo.png" alt=""> SirTros-Drive</div>
+    <div class="brand">
+      <img src="https://sirtros.github.io/SirTros-city/assets/images/logo.png" alt="">
+      SirTros-Drive
+    </div>
     <span>© 2026 SirTros. Všechna práva vyhrazena.</span>
   </div>
 </footer>
 
+<!-- LIGHTBOX -->
+
 <div class="lightbox" id="lightbox" aria-hidden="true">
   <div class="lightbox-content">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Zavřít"><i data-lucide="x"></i></button>
-    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Předchozí"><i data-lucide="chevron-left"></i></button>
+
+    <button class="lightbox-close" id="lightboxClose" aria-label="Zavřít">
+      <i data-lucide="x"></i>
+    </button>
+
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Předchozí">
+      <i data-lucide="chevron-left"></i>
+    </button>
+
     <div class="lightbox-image-wrap">
+      <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
       <img class="lightbox-image" id="lightboxImage" src="" alt="">
     </div>
-    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Další"><i data-lucide="chevron-right"></i></button>
+
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Další">
+      <i data-lucide="chevron-right"></i>
+    </button>
+
     <div class="lightbox-info">
       <strong id="lightboxTitle"></strong>
       <span class="lightbox-counter" id="lightboxCounter"></span>
     </div>
-    <div class="gallery-progress"><span id="galleryProgress"></span></div>
+
+    <div class="gallery-progress">
+      <span id="galleryProgress"></span>
+    </div>
+
   </div>
 </div>
 
-<button class="back-top" id="backTop" aria-label="Nahoru"><i data-lucide="arrow-up"></i></button>
+<button class="back-top" id="backTop" aria-label="Nahoru">
+  <i data-lucide="arrow-up"></i>
+</button>
 
 <script>
 lucide.createIcons();
 
-/* Mobilní menu */
+/* MOBILNÍ MENU */
+
 const menuBtn=document.getElementById("menuBtn");
 const navLinks=document.getElementById("navLinks");
 
 menuBtn.addEventListener("click",()=>{
   navLinks.classList.toggle("open");
+
   menuBtn.innerHTML=navLinks.classList.contains("open")
-    ?'<i data-lucide="x"></i>':'<i data-lucide="menu"></i>';
+    ?'<i data-lucide="x"></i>'
+    :'<i data-lucide="menu"></i>';
+
   lucide.createIcons();
 });
 
-navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
-  navLinks.classList.remove("open");
-  menuBtn.innerHTML='<i data-lucide="menu"></i>';
-  lucide.createIcons();
-}));
+navLinks.querySelectorAll("a").forEach(a=>{
+  a.addEventListener("click",()=>{
+    navLinks.classList.remove("open");
+    menuBtn.innerHTML='<i data-lucide="menu"></i>';
+    lucide.createIcons();
+  });
+});
 
-/* Animace při scrollování */
+/* ANIMACE PŘI SCROLLU */
+
 const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
     if(entry.isIntersecting){
@@ -541,9 +1221,12 @@ const observer=new IntersectionObserver(entries=>{
   });
 },{threshold:.12});
 
-document.querySelectorAll(".reveal:not(.show)").forEach(el=>observer.observe(el));
+document.querySelectorAll(".reveal:not(.show)").forEach(el=>{
+  observer.observe(el);
+});
 
-/* Tlačítko nahoru */
+/* TLAČÍTKO NAHORU */
+
 const backTop=document.getElementById("backTop");
 
 window.addEventListener("scroll",()=>{
@@ -554,13 +1237,27 @@ backTop.addEventListener("click",()=>{
   window.scrollTo({top:0,behavior:"smooth"});
 });
 
-/* Galerie */
+/* GALERIE */
+
 const images=[
   {src:"01.png",title:"Mapa – Verze 1.0.0"},
   {src:"02.png",title:"AI provoz"},
   {src:"03.png",title:"Fyzika nárazů"},
   {src:"04.png",title:"Domy"}
 ];
+
+/* ROZMAZANÉ POZADÍ KARET */
+
+document.querySelectorAll(".gallery-card").forEach(card=>{
+  const img=card.querySelector("img");
+
+  card.style.setProperty(
+    "--gallery-bg",
+    'url("'+img.getAttribute("src")+'")'
+  );
+});
+
+/* LIGHTBOX */
 
 let currentIndex=0;
 
@@ -569,9 +1266,11 @@ const lightboxImage=document.getElementById("lightboxImage");
 const lightboxTitle=document.getElementById("lightboxTitle");
 const lightboxCounter=document.getElementById("lightboxCounter");
 const galleryProgress=document.getElementById("galleryProgress");
+const lightboxBackdrop=document.getElementById("lightboxBackdrop");
 
 function showImage(index,direction="next"){
   currentIndex=(index+images.length)%images.length;
+
   const item=images[currentIndex];
 
   lightboxImage.classList.remove("enter-next","enter-prev");
@@ -579,28 +1278,49 @@ function showImage(index,direction="next"){
 
   lightboxImage.src=item.src;
   lightboxImage.alt=item.title;
-  lightboxImage.classList.add(direction==="prev"?"enter-prev":"enter-next");
+
+  /* ROZMAZANÁ KOPIE STEJNÉHO OBRÁZKU */
+  lightboxBackdrop.style.backgroundImage=
+    'url("'+item.src+'")';
+
+  lightboxImage.classList.add(
+    direction==="prev"?"enter-prev":"enter-next"
+  );
 
   lightboxTitle.textContent=item.title;
-  lightboxCounter.textContent=(currentIndex+1)+" / "+images.length;
-  galleryProgress.style.width=((currentIndex+1)/images.length*100)+"%";
+
+  lightboxCounter.textContent=
+    (currentIndex+1)+" / "+images.length;
+
+  galleryProgress.style.width=
+    ((currentIndex+1)/images.length*100)+"%";
 }
 
 function openGallery(index){
   showImage(index);
+
   lightbox.classList.add("open");
   lightbox.setAttribute("aria-hidden","false");
+
   document.body.style.overflow="hidden";
 }
 
 function closeGallery(){
   lightbox.classList.remove("open");
   lightbox.setAttribute("aria-hidden","true");
+
   document.body.style.overflow="";
 }
 
-function nextImage(){showImage(currentIndex+1,"next")}
-function prevImage(){showImage(currentIndex-1,"prev")}
+function nextImage(){
+  showImage(currentIndex+1,"next");
+}
+
+function prevImage(){
+  showImage(currentIndex-1,"prev");
+}
+
+/* KLIKNUTÍ NA KARTU */
 
 document.querySelectorAll(".gallery-card").forEach(card=>{
   card.addEventListener("click",()=>{
@@ -608,31 +1328,47 @@ document.querySelectorAll(".gallery-card").forEach(card=>{
   });
 });
 
-document.getElementById("lightboxNext").addEventListener("click",nextImage);
-document.getElementById("lightboxPrev").addEventListener("click",prevImage);
-document.getElementById("lightboxClose").addEventListener("click",closeGallery);
+/* OVLÁDÁNÍ */
 
-document.getElementById("galleryNext").addEventListener("click",()=>{
-  openGallery(currentIndex+1);
-});
+document.getElementById("lightboxNext")
+  .addEventListener("click",nextImage);
 
-document.getElementById("galleryPrev").addEventListener("click",()=>{
-  openGallery(currentIndex-1);
-});
+document.getElementById("lightboxPrev")
+  .addEventListener("click",prevImage);
+
+document.getElementById("lightboxClose")
+  .addEventListener("click",closeGallery);
+
+document.getElementById("galleryNext")
+  .addEventListener("click",()=>{
+    openGallery(currentIndex+1);
+  });
+
+document.getElementById("galleryPrev")
+  .addEventListener("click",()=>{
+    openGallery(currentIndex-1);
+  });
 
 lightbox.addEventListener("click",e=>{
-  if(e.target===lightbox)closeGallery();
+  if(e.target===lightbox){
+    closeGallery();
+  }
 });
+
+/* KLÁVESNICE */
 
 document.addEventListener("keydown",e=>{
   if(!lightbox.classList.contains("open"))return;
+
   if(e.key==="Escape")closeGallery();
   if(e.key==="ArrowRight")nextImage();
   if(e.key==="ArrowLeft")prevImage();
 });
 
-/* Přejetí prstem v galerii */
+/* PŘEJETÍ PRSTEM */
+
 let touchStartX=0;
+
 const imageWrap=document.querySelector(".lightbox-image-wrap");
 
 imageWrap.addEventListener("touchstart",e=>{
@@ -641,10 +1377,12 @@ imageWrap.addEventListener("touchstart",e=>{
 
 imageWrap.addEventListener("touchend",e=>{
   const delta=e.changedTouches[0].screenX-touchStartX;
+
   if(Math.abs(delta)>45){
     delta<0?nextImage():prevImage();
   }
 },{passive:true});
+
 </script>
 </body>
 </html>
