@@ -1,217 +1,724 @@
+
 <!DOCTYPE html>
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SirTros Drive</title>
+<title>SirTros-Drive</title>
+<meta name="description" content="Oficiální web hry SirTros-Drive">
+<link rel="icon" href="https://sirtros.github.io/SirTros-city/assets/images/logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
 
 <style>
+:root{
+  --bg:#080b13;
+  --panel:#111827;
+  --blue:#478aff;
+  --blue-light:#8ab5ff;
+  --text:#f5f7ff;
+  --muted:#9ba9c0;
+  --border:#ffffff13;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{
-    margin:0;
-    font-family:Arial;
-    background:#0b0b0b;
-    color:white;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+
+.background{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(ellipse at 10% 10%,#174a7740,transparent 42%),
+    radial-gradient(ellipse at 90% 40%,#4934a329,transparent 40%),
+    radial-gradient(ellipse at 50% 100%,#164b7730,transparent 45%),
+    #080b13;
+}
+
+.grain{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.12;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
 }
 
 header{
-    background:#000;
-    padding:16px;
-    text-align:center;
-    font-weight:bold;
-    border-bottom:1px solid #333;
+  height:76px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:#080b13c9;
+  backdrop-filter:blur(22px);
+  border-bottom:1px solid var(--border);
 }
 
-.container{padding:12px;}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font:700 19px "Space Grotesk";
+}
+.brand img{width:39px;height:39px;object-fit:contain}
 
-input{
-    width:100%;
-    padding:14px;
-    font-size:16px;
-    border:none;
-    border-radius:10px;
-    margin-top:6px;
-    outline:none;
+nav{
+  display:flex;
+  align-items:center;
+  gap:27px;
+  color:#aab5c9;
+  font-size:13px;
+  font-weight:600;
+}
+nav a{transition:.2s}
+nav a:hover{color:white}
+
+.nav-cta{
+  padding:10px 15px;
+  border-radius:11px;
+  background:#377dff20;
+  color:#a7c7ff;
+  border:1px solid #377dff50;
 }
 
-.suggestions{
-    background:#1c1c1c;
-    margin-top:6px;
-    border-radius:10px;
-    overflow:hidden;
+.hero{
+  max-width:1200px;
+  margin:auto;
+  padding:110px 25px 100px;
+  display:grid;
+  grid-template-columns:1fr 1.05fr;
+  gap:65px;
+  align-items:center;
+  min-height:650px;
 }
 
-.suggestions div{
-    padding:10px;
-    border-bottom:1px solid #333;
-    cursor:pointer;
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:9px 14px;
+  border-radius:30px;
+  border:1px solid #478aff55;
+  background:#478aff15;
+  color:#a4c6ff;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
 }
 
-.suggestions div:hover{
-    background:#333;
+.tag i{width:16px}
+
+h1{
+  font:700 clamp(43px,6vw,76px)/1.02 "Space Grotesk";
+  letter-spacing:-3.5px;
+  margin:25px 0;
+}
+h1 span{
+  display:block;
+  color:#70a5ff;
+  background:linear-gradient(90deg,#78aaff,#a7c7ff,#478aff);
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
 }
 
-.card{
-    background:#161616;
-    padding:10px;
-    margin-top:10px;
-    border-radius:10px;
+.hero p{
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.9;
+  max-width:490px;
 }
 
-.item{
-    background:#222;
-    padding:8px;
-    margin:5px 0;
-    border-radius:8px;
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:13px;
+  margin-top:32px;
 }
 
-button{
-    width:100%;
-    padding:12px;
-    margin-top:8px;
-    border:none;
-    border-radius:10px;
-    background:#00e676;
-    font-weight:bold;
+.button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:15px 21px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#478aff,#2866dc);
+  color:white;
+  font-weight:750;
+  font-size:14px;
+  border:1px solid #ffffff25;
+  box-shadow:0 8px 25px #377dff25;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  transition:transform .25s,box-shadow .25s,background .25s;
+}
+.button i{width:18px;height:18px}
+.button:hover{
+  transform:translateY(-4px) scale(1.025);
+  box-shadow:0 15px 38px #377dff50;
+}
+.button:active{
+  transform:scale(.94);
+  filter:brightness(1.2);
+}
+.button::before{
+  content:"";
+  position:absolute;
+  top:-80%;
+  left:-60%;
+  width:40%;
+  height:260%;
+  background:#ffffff45;
+  transform:rotate(25deg);
+  transition:left .65s;
+}
+.button:hover::before{left:130%}
+
+.secondary{
+  background:#ffffff0b;
+  box-shadow:none;
+  border:1px solid #ffffff20;
+}
+.secondary:hover{background:#ffffff16}
+
+.preview{
+  position:relative;
+  animation:float 7s ease-in-out infinite;
+}
+.preview::before{
+  content:"";
+  position:absolute;
+  inset:15%;
+  background:#377dff;
+  filter:blur(90px);
+  opacity:.25;
+  z-index:-1;
+}
+.preview img{
+  display:block;
+  width:100%;
+  border-radius:23px;
+  border:1px solid #ffffff28;
+  box-shadow:0 30px 90px #0009;
+  transition:transform .5s;
+}
+.preview:hover img{transform:scale(1.025)}
+
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-12px) rotate(.3deg)}
+}
+
+section{
+  max-width:1100px;
+  margin:auto;
+  padding:75px 25px;
+}
+
+.section-label{
+  color:#75a9ff;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:800;
+  text-transform:uppercase;
+  margin-bottom:13px;
+}
+
+.section-title{
+  font:700 clamp(29px,4vw,40px) "Space Grotesk";
+  margin:0 0 12px;
+  letter-spacing:-1.3px;
+}
+
+.section-desc{
+  color:var(--muted);
+  line-height:1.8;
+  margin:0 0 32px;
+  font-size:14px;
+}
+
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+
+.feature,.step,.dev-item{
+  background:linear-gradient(145deg,#ffffff0b,#ffffff04);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:25px;
+  transition:transform .3s,border-color .3s,background .3s;
+}
+.feature:hover,.step:hover,.dev-item:hover{
+  transform:translateY(-6px);
+  border-color:#478aff70;
+  background:#478aff0d;
+}
+
+.feature-icon{
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:#478aff18;
+  color:#83b2ff;
+}
+.feature-icon i{width:23px;height:23px}
+.feature h3,.step h3,.dev-item h3{font:700 18px "Space Grotesk"}
+.feature p,.step p,.dev-item p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.download-card{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(120deg,#142c50,#101b30 75%);
+  border:1px solid #478aff55;
+  border-radius:24px;
+  padding:38px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+}
+.download-card::after{
+  content:"";
+  position:absolute;
+  width:260px;
+  height:260px;
+  right:5%;
+  top:-150px;
+  border-radius:50%;
+  background:#478aff30;
+  filter:blur(50px);
+}
+.download-card h2{
+  font:700 30px "Space Grotesk";
+  margin:0 0 10px;
+}
+.download-card p{
+  color:#b6c4da;
+  font-size:14px;
+  line-height:1.7;
+  margin:0;
+}
+.download-card .button{z-index:1;white-space:nowrap}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+
+.number{
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  color:#a6c8ff;
+  background:#478aff20;
+  border:1px solid #478aff35;
+  font-weight:800;
+}
+
+.step h3{margin-top:20px}
+.step p{margin-bottom:0}
+
+.note{
+  margin-top:20px;
+  padding:18px;
+  border-radius:15px;
+  background:#e9a23b12;
+  border:1px solid #e9a23b40;
+  color:#eac58c;
+  font-size:13px;
+  line-height:1.8;
+}
+.note i{width:17px;vertical-align:middle}
+
+.dev-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+  align-items:center;
+}
+.dev-image{
+  position:relative;
+}
+.dev-image img{
+  width:100%;
+  display:block;
+  border-radius:22px;
+  border:1px solid #ffffff25;
+  box-shadow:0 25px 65px #0008;
+  transition:transform .4s;
+}
+.dev-image:hover img{transform:scale(1.025)}
+.dev-image::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:22px;
+  border:1px solid #478aff30;
+  pointer-events:none;
+}
+.dev-list{
+  display:grid;
+  gap:14px;
+}
+.dev-date{
+  color:#80adff;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.dev-item h3{margin:12px 0 7px}
+.dev-item p{margin:0}
+
+footer{
+  text-align:center;
+  padding:40px 20px;
+  color:#718097;
+  border-top:1px solid var(--border);
+  font-size:13px;
+}
+footer strong{color:#c4d2e8}
+
+/* Animace při zobrazování sekcí */
+.reveal{
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);
+}
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Animovaná kopie tlačítka při stažení */
+.flying-button{
+  position:fixed;
+  z-index:9999;
+  pointer-events:none;
+  margin:0;
+  transform-origin:center;
+  box-shadow:0 0 35px #478aff80;
+  animation:buttonFly .75s cubic-bezier(.2,.8,.25,1) forwards;
+}
+@keyframes buttonFly{
+  0%{transform:translate(0,0) scale(1);opacity:1}
+  25%{transform:translate(0,-12px) scale(1.08);opacity:1}
+  100%{transform:translate(0,120vh) scale(.65) rotate(12deg);opacity:0}
+}
+
+@media(max-width:800px){
+  header{padding:0 18px}
+  nav{gap:12px;font-size:11px}
+  .hero{grid-template-columns:1fr;padding-top:70px;gap:40px}
+  .features{grid-template-columns:1fr}
+  .dev-layout{grid-template-columns:1fr}
+  .download-card{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:520px){
+  .brand{font-size:15px}
+  .brand img{width:32px;height:32px}
+  nav{gap:9px}
+  nav a{font-size:10px}
+  .nav-cta{padding:8px}
+  .steps{grid-template-columns:1fr}
+  h1{letter-spacing:-2px}
+  .hero{padding-left:20px;padding-right:20px}
+  .download-card{padding:25px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
 }
 </style>
 </head>
 
 <body>
+<div class="background"></div>
+<div class="grain"></div>
 
-<header>🚗 SirTros Drive – FULL BOLT SYSTEM</header>
+<header>
+  <a class="brand" href="#">
+    <img src="https://sirtros.github.io/SirTros-city/assets/images/logo.png" alt="SirTros">
+    <span>SirTros-Drive</span>
+  </a>
 
-<div class="container">
+  <nav>
+    <a href="#">Domů</a>
+    <a href="#hra">O hře</a>
+    <a href="#vyvoj">Z vývoje</a>
+    <a class="nav-cta" href="#stahnout">Stáhnout</a>
+  </nav>
+</header>
 
-<h3>📍 Adresa (real world search)</h3>
-<input id="search" oninput="search()" placeholder="např. Praha 5 Plzeňská 120">
+<main>
 
-<div class="suggestions" id="list"></div>
+<!-- HERO -->
+<div class="hero" id="hra">
+  <div class="reveal">
+    <div class="tag">
+      <i data-lucide="gamepad-2"></i>
+      HERNÍ PROJEKT
+    </div>
 
-<div class="card">
-<h3>🎯 Vybraná adresa</h3>
-<div id="selected">---</div>
+    <h1>
+      Tvoje další
+      <span>jízda začíná.</span>
+    </h1>
+
+    <p>
+      Vítej v SirTros-Drive! Objevuj herní prostředí,
+      vyzkoušej si řízení a užij si vlastní herní projekt.
+    </p>
+
+    <div class="actions">
+      <a class="button download-link"
+         href="https://github.com/SirTros/Drive/releases/download/Game/SirTros-Drive1.0.0.zip">
+        <i data-lucide="download"></i>
+        Stáhnout hru
+      </a>
+
+      <a class="button secondary guide-link" href="#navod">
+        <i data-lucide="book-open"></i>
+        Jak spustit?
+      </a>
+    </div>
+  </div>
+
+  <div class="preview reveal">
+    <img src="01.png" alt="Ukázka hry SirTros-Drive">
+  </div>
 </div>
 
-<div class="card">
-<h3>🚦 ODKUD</h3>
-<input id="from" placeholder="např. Obývák, Praha 5">
-</div>
+<!-- O HŘE -->
+<section>
+  <div class="reveal">
+    <div class="section-label">O projektu</div>
+    <h2 class="section-title">Poznej SirTros-Drive</h2>
+    <p class="section-desc">
+      Herní projekt, který postupně dostává nové funkce a vylepšení.
+    </p>
+  </div>
 
-<div class="card">
-<h3>🏁 KAM</h3>
-<input id="to" placeholder="např. Televize, Karlovo náměstí">
-</div>
+  <div class="features">
+    <div class="feature reveal">
+      <div class="feature-icon"><i data-lucide="car-front"></i></div>
+      <h3>Řízení</h3>
+      <p>Vyzkoušej si herní prostředí a řízení vozidel.</p>
+    </div>
 
-<div class="card">
-<h3>🛒 Košík jízd</h3>
-<div id="rides"></div>
-</div>
+    <div class="feature reveal">
+      <div class="feature-icon"><i data-lucide="gamepad-2"></i></div>
+      <h3>Vlastní hra</h3>
+      <p>Originální herní projekt pod značkou SirTros.</p>
+    </div>
 
-<button onclick="addRide()">➕ Přidat jízdu</button>
+    <div class="feature reveal">
+      <div class="feature-icon"><i data-lucide="code"></i></div>
+      <h3>Vývoj</h3>
+      <p>Sleduj novinky a změny během vývoje hry.</p>
+    </div>
+  </div>
+</section>
 
-<div class="card">
-<h3>👤 Údaje</h3>
-<input id="name" placeholder="Jméno">
-<input id="phone" placeholder="Telefon">
-<input id="email" placeholder="Email">
-</div>
+<!-- STAŽENÍ -->
+<section id="stahnout">
+  <div class="download-card reveal">
+    <div>
+      <div class="section-label">Dostupné ke stažení</div>
+      <h2>SirTros-Drive 1.0.0</h2>
+      <p>Stáhni si aktuální verzi hry v ZIP archivu.</p>
+      <p style="margin-top:10px;font-size:12px">Windows · ZIP · Verze 1.0.0</p>
+    </div>
 
-<button onclick="send()">🚀 ODESLAT OBJEDNÁVKU</button>
+    <a class="button download-link"
+       href="https://github.com/SirTros/Drive/releases/download/Game/SirTros-Drive1.0.0.zip">
+      <i data-lucide="download"></i>
+      Stáhnout SirTros-Drive
+    </a>
+  </div>
+</section>
 
-</div>
+<!-- NÁVOD -->
+<section id="navod">
+  <div class="reveal">
+    <div class="section-label">Instalace</div>
+    <h2 class="section-title">Jak spustit hru?</h2>
+    <p class="section-desc">
+      Postup pro Windows. Stačí čtyři jednoduché kroky!
+    </p>
+  </div>
+
+  <div class="steps">
+    <div class="step reveal">
+      <div class="number">01</div>
+      <h3>Stáhni ZIP</h3>
+      <p>
+        Klikni na tlačítko Stáhnout a počkej, než se
+        soubor SirTros-Drive1.0.0.zip stáhne.
+      </p>
+    </div>
+
+    <div class="step reveal">
+      <div class="number">02</div>
+      <h3>Najdi EXE</h3>
+      <p>
+        Otevři stažený ZIP archiv a proklikej se
+        složkami až k souboru SirTros-Drive.exe.
+      </p>
+    </div>
+
+    <div class="step reveal">
+      <div class="number">03</div>
+      <h3>Extrahuj vše</h3>
+      <p>
+        V horní části okna klikni na
+        <strong>Extrahovat vše</strong>. Vyber umístění
+        a potvrď rozbalení.
+      </p>
+    </div>
+
+    <div class="step reveal">
+      <div class="number">04</div>
+      <h3>Spusť hru!</h3>
+      <p>
+        Otevři rozbalenou složku a dvojklikem spusť
+        SirTros-Drive.exe. Užij si hraní!
+      </p>
+    </div>
+  </div>
+
+  <div class="note reveal">
+    <i data-lucide="info"></i>
+    <strong> Důležité:</strong>
+    Hru spouštěj až z rozbalené složky, ne přímo ze ZIP archivu.
+    Ostatní soubory hry musí zůstat vedle EXE, jinak hra nemusí fungovat.
+  </div>
+</section>
+
+<!-- Z VÝVOJE -->
+<section id="vyvoj">
+  <div class="reveal">
+    <div class="section-label">Behind the scenes</div>
+    <h2 class="section-title">Z vývoje</h2>
+    <p class="section-desc">
+      Pohled do světa vývoje SirTros-Drive.
+    </p>
+  </div>
+
+  <div class="dev-layout">
+    <div class="dev-image reveal">
+      <img src="02.png" alt="SirTros-Drive – obrázek z vývoje">
+    </div>
+
+    <div class="dev-list">
+      <div class="dev-item reveal">
+        <div class="dev-date">VERZE 1.0.0</div>
+        <h3>První veřejné vydání</h3>
+        <p>SirTros-Drive 1.0.0 je připraven ke stažení.</p>
+      </div>
+
+      <div class="dev-item reveal">
+        <div class="dev-date">VÝVOJ PROJEKTU</div>
+        <h3>Pokračujeme dál</h3>
+        <p>Projekt se bude dál rozvíjet a postupně dostávat nová vylepšení.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>SirTros-Drive</strong></p>
+  <p>© SirTros · Herní projekt</p>
+</footer>
 
 <script>
+lucide.createIcons();
 
-let results = [];
-let selected = "";
-
-async function search(){
-    let q = document.getElementById("search").value;
-
-    if(q.length < 3){
-        document.getElementById("list").innerHTML = "";
-        return;
+// Animace při scrollování
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
     }
+  });
+},{threshold:0.12});
 
-    let url = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=6&q=${encodeURIComponent(q)}`;
+document.querySelectorAll(".reveal").forEach(el=>{
+  observer.observe(el);
+});
 
-    let res = await fetch(url);
-    let data = await res.json();
-
-    results = data;
-
-    let html = "";
-
-    data.forEach((p,i)=>{
-        html += `
-        <div onclick="select(${i})">
-            📍 ${p.display_name}
-        </div>`;
+// Plynulé tlačítko Jak spustit
+document.querySelectorAll(".guide-link").forEach(link=>{
+  link.addEventListener("click",event=>{
+    event.preventDefault();
+    document.querySelector("#navod").scrollIntoView({
+      behavior:"smooth",
+      block:"start"
     });
+  });
+});
 
-    document.getElementById("list").innerHTML = html;
-}
+// Animace tlačítek pro stažení
+document.querySelectorAll(".download-link").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const rect=button.getBoundingClientRect();
+    const clone=button.cloneNode(true);
 
-function select(i){
-    selected = results[i].display_name;
-    document.getElementById("selected").innerText = selected;
-    document.getElementById("search").value = selected;
-    document.getElementById("list").innerHTML = "";
-}
+    clone.classList.add("flying-button");
+    clone.style.left=rect.left+"px";
+    clone.style.top=rect.top+"px";
+    clone.style.width=rect.width+"px";
+    clone.style.height=rect.height+"px";
+    clone.style.animationDuration=".75s";
 
-function addRide(){
+    document.body.appendChild(clone);
 
-    let from = document.getElementById("from").value;
-    let to = document.getElementById("to").value;
+    setTimeout(()=>{
+      clone.remove();
+    },850);
 
-    if(!from || !to){
-        alert("Vyplň ODKUD a KAM!");
-        return;
-    }
-
-    let div = document.createElement("div");
-    div.className = "item";
-    div.innerText = "🚗 " + from + " ➜ " + to;
-
-    document.getElementById("rides").appendChild(div);
-}
-
-function send(){
-
-    let items = [];
-    document.querySelectorAll(".item").forEach(i=>{
-        items.push(i.innerText);
-    });
-
-    let from = document.getElementById("from").value;
-    let to = document.getElementById("to").value;
-
-    // 🚗 TRASA LINK (klikací Google Maps)
-    let routeLink =
-        "https://www.google.com/maps/dir/?api=1&origin="
-        + encodeURIComponent(from)
-        + "&destination="
-        + encodeURIComponent(to);
-
-    fetch("https://formspree.io/f/mdargvpd", {
-        method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body: JSON.stringify({
-            name: document.getElementById("name").value,
-            phone: document.getElementById("phone").value,
-            email: document.getElementById("email").value,
-
-            from: from,
-            to: to,
-
-            rides: items.join(", "),
-            route: routeLink
-        })
-    });
-
-    alert("✅ Objednávka odeslána!");
-}
-
+    // Stránka přejede k návodu.
+    setTimeout(()=>{
+      document.querySelector("#navod").scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+      });
+    },250);
+  });
+});
 </script>
 
 </body>
